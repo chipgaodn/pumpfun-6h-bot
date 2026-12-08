@@ -8,9 +8,9 @@ Momentum breakout bot for the [Pump.fun 6H Paper Bot Sprint](https://make.fun/c/
 
 ## Strategy
 
-- **Entry:** mature curves (400+ slots old) with real crowd buying — several distinct buyers, net SOL inflow, price up and near its window high, inflow accelerating.
-- **Sizing:** small first buy (0.05 SOL), pyramid into strength only, up to 0.5 SOL per coin, 5 SOL total exposure, max 5 open positions.
-- **Exits:** 10% stop-loss, 15% trailing stop once 5% up, fade exit on flow reversal, 600-slot time limit waived while 10% up.
+- **Entry:** mature curves (400+ slots old) with real crowd buying — at least 8 distinct buyers, net inflow ≥ 3 SOL, price up 25–80% over the window and near its window high, inflow accelerating.
+- **Sizing:** a single 0.05 SOL buy per coin, no pyramid — adds bled money in grading, so runners are left to run on their first stake; max 3 momentum positions, 5 SOL total exposure.
+- **Exits:** 6% stop-loss, 30% trailing stop once 10% up, fade exit on flow reversal, 600-slot time limit waived while 10% up.
 - **Guardrails:** tiny 0.01 SOL probe round trips keep the run on pace for the 20-coin minimum when momentum entries are scarce.
 
 Fully deterministic, stdlib-only Python. `main.py` is the entrypoint; `vendor/makefun_bot.py` is the kit's SDK shim, vendored unchanged. See [THINKING.md](THINKING.md) for the reasoning.

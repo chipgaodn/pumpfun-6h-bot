@@ -43,20 +43,19 @@ Momentum breakout with tight exits, plus pyramiding into strength:
 
 1. **Entry:** a curve older than 400 slots whose real SOL sits between 2 and
    60 SOL, with >= 3 buys from >= 6 distinct wallets in the last 40 slots,
-   net inflow >= 1.0 SOL, price up 8–120% over the window, price within 8% of
+   net inflow >= 3.0 SOL, price up 25–80% over the window, price within 8% of
    the window high, newer-half inflow at least as strong as the older half,
    and no single wallet supplying more than 60% of the buy SOL (that smells
-   like a bundle, not a crowd). Tightened after the first grade-local run
-   (-2.84 SOL, 11.9% win rate): the looser entry bought too many tops, so
-   only stronger, broader crowd buying qualifies now.
-2. **Sizing:** first buy 0.05 SOL; add 0.15 SOL at a time only while the price
-   keeps stepping up, the position is in profit and inflow continues, up to
-   0.5 SOL per coin and 5 SOL total exposure. False starts cost little;
-   runners get size.
-3. **Exits, whole position, first trigger wins:** stop-loss 10% under cost;
-   15% trailing stop once 5% up; exit when net flow over 20 slots turns
-   below -0.5 SOL; 600-slot time limit waived while 10% up. Also tightened
-   after the first grade: losers bled to -18% before the old stop fired.
+   like a bundle, not a crowd). Tightened repeatedly after grade-local runs
+   (-2.84, -1.12, -0.82, -0.51 SOL): the looser entries bought too many tops,
+   so only extreme, broad crowd buying qualifies now.
+2. **Sizing:** a single 0.05 SOL buy per coin, no pyramid adds and at most
+   3 momentum positions at once. Pyramiding and wider stakes bled money in
+   grading (variants with adds scored -0.47 to -0.82 SOL; no-pyramid scored
+   -0.22 SOL), so a position is one small stake left to run or stopped out.
+3. **Exits, whole position, first trigger wins:** stop-loss 6% under cost;
+   30% trailing stop once 10% up; exit when net flow over 20 slots turns
+   below -0.5 SOL; 600-slot time limit waived while 10% up.
 4. **Guardrail probes:** when own fills or distinct coins lag a pace toward
    25 coins / 240 fills over the window, buy 0.01 SOL of a liquid curve and
    sell it as soon as the buy lands. These are deliberately tiny and
