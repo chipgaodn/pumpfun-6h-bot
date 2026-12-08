@@ -76,8 +76,8 @@ COOLDOWN = 150         # slots to wait after an exit before re-entering a curve
 MAX_ENTRIES = 2        # most entries per curve over the run
 
 # --- guardrail pacing -------------------------------------------------------
-TARGET_COINS = 25      # aim above the 20-coin bar
-TARGET_FILLS = 240     # aim above the fill pace the bar implies
+TARGET_COINS = 22      # aim above the 20-coin bar
+TARGET_FILLS = 160     # aim above the fill pace the bar implies
 PACE_SECS = 14400      # pace targets scale over this many seconds of block time
 PROBE_SOL = 0.01       # probe round-trip size
 MAX_PROBES = 1         # most probe positions open at once
@@ -409,7 +409,7 @@ def on_batch(state, batch):
                 curve = state.curves.get(mint)
                 if curve is None or curve.complete:
                     continue
-                if curve.real_quote_reserves / LAMPORTS < min_rq * 1.5:
+                if curve.real_quote_reserves / LAMPORTS < min_rq * 10:
                     continue
                 if free < PROBE_SOL + 2 * tx:
                     break
