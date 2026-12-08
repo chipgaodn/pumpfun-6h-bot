@@ -58,14 +58,14 @@ MIN_AGE = 400          # slots since CreateEvent before an entry is allowed
 # --- sizing -----------------------------------------------------------------
 INITIAL_SOL = 0.05     # first buy of a position
 ADD_SOL = 0.15         # each pyramid add-on buy
-STAKE_SOL = 0.3        # most SOL into one position in total
+STAKE_SOL = 0.05       # most SOL into one position in total (no pyramid: adds bled)
 MIN_BUY_SOL = 0.01     # smallest buy worth sending (also the guardrail round-trip size)
 BUY_SLIP_BPS = 1500    # slippage on buys; sells always go out wide open
-MAX_MAIN = 5           # most momentum positions open at once
+MAX_MAIN = 3           # most momentum positions open at once
 MAX_EXPOSURE_SOL = 5.0  # most SOL at cost across all positions at once
 
 # --- exits ------------------------------------------------------------------
-STOP_LOSS = 0.08       # exit when close value falls this far under cost
+STOP_LOSS = 0.06       # exit when close value falls this far under cost
 TRAIL = 0.30           # trailing stop from the position's best close value
 TRAIL_ARM = 0.10       # trailing stop arms once value reached cost * (1 + arm)
 FADE_WINDOW = 20       # exit when net SOL over this window falls below -FADE_NET
