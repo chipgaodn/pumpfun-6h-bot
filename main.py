@@ -24,8 +24,8 @@ net SOL flowing in, price up a few percent and sitting near its window high,
 with the newer half of the window buying harder than the older half. The first
 buy is small (0.05 SOL); the bot pyramids into strength only, adding while the
 price keeps stepping up and the position is in profit, up to 0.5 SOL per coin.
-Every position exits whole on the first of: stop-loss 18% under cost, a 25%
-trailing stop once the position is 8% up, a fade in net flow, or a 1500-slot
+Every position exits whole on the first of: stop-loss 10% under cost, a 15%
+trailing stop once the position is 5% up, a fade in net flow, or a 600-slot
 time limit (waived while the position is 10% up). Tiny 0.01 SOL probe round
 trips keep the run on pace for the 20-coin / fill guardrails when momentum
 entries are scarce. Everything is deterministic: no clock, no randomness, and
@@ -44,10 +44,10 @@ FEE = 0.0125  # protocol 95 bps + creator 30 bps, charged on each side of a trad
 
 # --- entry signal -----------------------------------------------------------
 WINDOW = 40            # slots of tape the entry signal looks at
-MIN_NET_SOL = 0.5      # net SOL (buys minus sells) over the window
+MIN_NET_SOL = 1.0      # net SOL (buys minus sells) over the window
 MIN_BUYS = 3           # buy trades in the window
-MIN_BUYERS = 4         # distinct buying wallets in the window
-MIN_UP = 0.04          # price now vs price at window start, minus 1
+MIN_BUYERS = 6         # distinct buying wallets in the window
+MIN_UP = 0.08          # price now vs price at window start, minus 1
 MAX_UP = 1.20          # skip curves that already ran too far in one window
 NEAR_HIGH = 0.92       # price now must be at least this share of the window high
 MAX_BUYER_SHARE = 0.6  # largest single buyer may supply at most this of buy SOL
@@ -65,12 +65,12 @@ MAX_MAIN = 5           # most momentum positions open at once
 MAX_EXPOSURE_SOL = 5.0  # most SOL at cost across all positions at once
 
 # --- exits ------------------------------------------------------------------
-STOP_LOSS = 0.18       # exit when close value falls this far under cost
-TRAIL = 0.25           # trailing stop from the position's best close value
-TRAIL_ARM = 0.08       # trailing stop arms once value reached cost * (1 + arm)
+STOP_LOSS = 0.10       # exit when close value falls this far under cost
+TRAIL = 0.15           # trailing stop from the position's best close value
+TRAIL_ARM = 0.05       # trailing stop arms once value reached cost * (1 + arm)
 FADE_WINDOW = 20       # exit when net SOL over this window falls below -FADE_NET
-FADE_NET_SOL = 1.0
-MAX_HOLD = 1500        # slots; waived while the position is HOLD_IF_UP up
+FADE_NET_SOL = 0.5
+MAX_HOLD = 600         # slots; waived while the position is HOLD_IF_UP up
 HOLD_IF_UP = 0.10
 COOLDOWN = 150         # slots to wait after an exit before re-entering a curve
 MAX_ENTRIES = 2        # most entries per curve over the run
@@ -359,7 +359,7 @@ def on_batch(state, batch):
             pos = state.positions.get(mint)
             if pos is None:
                 continue
-            if price < h.last_add_price:
+            if price < h.last_add_price * 1.05:
                 continue
             if h.last_value < int(pos.cost_lamports) / LAMPORTS:
                 continue
