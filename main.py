@@ -44,11 +44,11 @@ FEE = 0.0125  # protocol 95 bps + creator 30 bps, charged on each side of a trad
 
 # --- entry signal -----------------------------------------------------------
 WINDOW = 40            # slots of tape the entry signal looks at
-MIN_NET_SOL = 1.0      # net SOL (buys minus sells) over the window
+MIN_NET_SOL = 2.0      # net SOL (buys minus sells) over the window
 MIN_BUYS = 3           # buy trades in the window
-MIN_BUYERS = 6         # distinct buying wallets in the window
-MIN_UP = 0.08          # price now vs price at window start, minus 1
-MAX_UP = 1.20          # skip curves that already ran too far in one window
+MIN_BUYERS = 8         # distinct buying wallets in the window
+MIN_UP = 0.15          # price now vs price at window start, minus 1
+MAX_UP = 0.80          # skip curves that already ran too far in one window
 NEAR_HIGH = 0.92       # price now must be at least this share of the window high
 MAX_BUYER_SHARE = 0.6  # largest single buyer may supply at most this of buy SOL
 MIN_RQ_SOL = 2.0       # curve real SOL at entry: liquid enough to take a buy
@@ -65,9 +65,9 @@ MAX_MAIN = 5           # most momentum positions open at once
 MAX_EXPOSURE_SOL = 5.0  # most SOL at cost across all positions at once
 
 # --- exits ------------------------------------------------------------------
-STOP_LOSS = 0.10       # exit when close value falls this far under cost
-TRAIL = 0.15           # trailing stop from the position's best close value
-TRAIL_ARM = 0.05       # trailing stop arms once value reached cost * (1 + arm)
+STOP_LOSS = 0.08       # exit when close value falls this far under cost
+TRAIL = 0.30           # trailing stop from the position's best close value
+TRAIL_ARM = 0.10       # trailing stop arms once value reached cost * (1 + arm)
 FADE_WINDOW = 20       # exit when net SOL over this window falls below -FADE_NET
 FADE_NET_SOL = 0.5
 MAX_HOLD = 600         # slots; waived while the position is HOLD_IF_UP up
