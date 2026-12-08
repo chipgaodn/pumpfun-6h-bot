@@ -409,7 +409,7 @@ def on_batch(state, batch):
                 curve = state.curves.get(mint)
                 if curve is None or curve.complete:
                     continue
-                if curve.real_quote_reserves / LAMPORTS < min_rq * 10:
+                if curve.real_quote_reserves / LAMPORTS < min_rq * 50:
                     continue
                 if free < PROBE_SOL + 2 * tx:
                     break
