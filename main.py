@@ -44,10 +44,10 @@ FEE = 0.0125  # protocol 95 bps + creator 30 bps, charged on each side of a trad
 
 # --- entry signal -----------------------------------------------------------
 WINDOW = 40            # slots of tape the entry signal looks at
-MIN_NET_SOL = 2.0      # net SOL (buys minus sells) over the window
+MIN_NET_SOL = 3.0      # net SOL (buys minus sells) over the window
 MIN_BUYS = 3           # buy trades in the window
 MIN_BUYERS = 8         # distinct buying wallets in the window
-MIN_UP = 0.15          # price now vs price at window start, minus 1
+MIN_UP = 0.25          # price now vs price at window start, minus 1
 MAX_UP = 0.80          # skip curves that already ran too far in one window
 NEAR_HIGH = 0.92       # price now must be at least this share of the window high
 MAX_BUYER_SHARE = 0.6  # largest single buyer may supply at most this of buy SOL
@@ -58,7 +58,7 @@ MIN_AGE = 400          # slots since CreateEvent before an entry is allowed
 # --- sizing -----------------------------------------------------------------
 INITIAL_SOL = 0.05     # first buy of a position
 ADD_SOL = 0.15         # each pyramid add-on buy
-STAKE_SOL = 0.5        # most SOL into one position in total
+STAKE_SOL = 0.3        # most SOL into one position in total
 MIN_BUY_SOL = 0.01     # smallest buy worth sending (also the guardrail round-trip size)
 BUY_SLIP_BPS = 1500    # slippage on buys; sells always go out wide open
 MAX_MAIN = 5           # most momentum positions open at once
